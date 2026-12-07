@@ -1,20 +1,72 @@
+:root {
+  --bg-crema: #fdf6ec;
+  --bg-tarjeta: #fffdf9;
+  --borde-calido: #e6cfb3;
+  --primario-terracota: #b5442c;
+  --primario-oscuro: #8d2f1b;
+  --acento-mostaza: #d9822b;
+  --texto-principal: #2c1e16;
+  --texto-pie: #f7ebd9;
+  --bg-pie: #3a2419;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background-color: #fdf6ec;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-crema);
+  color: var(--texto-principal);
   margin: 0;
 }
 
+h1, h2, h3, h4 {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  color: var(--primario-oscuro);
+}
+
 header {
-  background-color: #b5442c;
-  color: white;
-  padding: 15px;
+  background-color: var(--primario-terracota);
+  color: #ffffff;
+}
+
+header h1 {
+  color: #ffffff;
 }
 
 nav a {
-  color: white;
-  margin-right: 10px;
+  color: #ffffff;
+  text-decoration: none;
 }
 
-section {
-  padding: 20px;
+.card-panel {
+  background-color: var(--bg-tarjeta);
+  border: 1px solid var(--borde-calido);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-panel:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(58, 36, 25, 0.1);
+}
+
+.card-panel img {
+  transition: transform 0.3s ease;
+}
+
+.card-panel:hover img {
+  transform: scale(1.03);
+}
+
+.badge-calido {
+  background-color: #fce8cf;
+  color: var(--primario-oscuro);
+  border: 1px solid var(--acento-mostaza);
+}
+
+footer {
+  background-color: var(--bg-pie);
+  color: var(--texto-pie);
+  border-top: 4px solid var(--primario-terracota);
 }
