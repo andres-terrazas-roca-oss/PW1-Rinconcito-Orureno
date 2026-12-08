@@ -65,6 +65,23 @@ nav a {
   border: 1px solid var(--acento-mostaza);
 }
 
+/* Selector de días / eventos (T05) */
+.btn-evento {
+  background-color: #fce8cf;
+  color: var(--primario-oscuro);
+}
+
+.btn-evento:hover {
+  background-color: #f6d5ad;
+}
+
+.btn-evento.activo {
+  background-color: var(--primario-terracota);
+  color: #ffffff;
+  border-color: var(--primario-oscuro);
+  box-shadow: 0 4px 12px rgba(141, 47, 27, 0.22);
+}
+
 footer {
   background-color: var(--bg-pie);
   color: var(--texto-pie);
