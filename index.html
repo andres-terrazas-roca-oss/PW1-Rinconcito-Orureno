@@ -12,6 +12,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
+  <!-- ENCABEZADO -->
   <header class="sticky top-0 z-30 shadow-md">
     <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -20,17 +21,18 @@
           Sazón Casera
         </span>
       </div>
-      <nav aria-label="Menú principal" class="flex flex-wrap items-center gap-2 sm:gap-4 text-sm sm:text-base font-semibold">
-        <a href="#inicio" class="px-2.5 py-1 rounded-md hover:bg-white/15 transition">Inicio</a>
-        <a href="#menu" class="px-2.5 py-1 rounded-md hover:bg-white/15 transition">Menú y Fotos</a>
-        <a href="#eventos" class="px-2.5 py-1 rounded-md hover:bg-white/15 transition">Eventos</a>
-        <a href="#ubicacion" class="px-2.5 py-1 rounded-md hover:bg-white/15 transition">Ubicación</a>
+      <nav aria-label="Menú principal" class="flex flex-wrap items-center gap-1.5 sm:gap-4 text-sm sm:text-base font-semibold">
+        <a href="#inicio" class="px-2 sm:px-2.5 py-1 rounded-md hover:bg-white/15 transition">Inicio</a>
+        <a href="#menu" class="px-2 sm:px-2.5 py-1 rounded-md hover:bg-white/15 transition">Menú y Fotos</a>
+        <a href="#eventos" class="px-2 sm:px-2.5 py-1 rounded-md hover:bg-white/15 transition">Eventos</a>
+        <a href="#ubicacion" class="px-2 sm:px-2.5 py-1 rounded-md hover:bg-white/15 transition">Ubicación</a>
       </nav>
     </div>
   </header>
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 sm:py-10 space-y-12">
 
+    <!-- SECCIÓN 1: INICIO -->
     <section id="inicio" class="card-panel rounded-2xl p-6 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-7 space-y-4">
         <span class="badge-calido inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
@@ -79,6 +81,7 @@
       </div>
     </section>
 
+    <!-- SECCIÓN 2: MENÚ COMPLETO Y FOTOS -->
     <section id="menu" class="space-y-8">
       <div class="space-y-2">
         <span class="badge-calido inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
@@ -90,6 +93,7 @@
         </p>
       </div>
 
+      <!-- SUBCATEGORÍA A: ESPECIALIDADES TRADICIONALES -->
       <div class="space-y-4">
         <h3 class="text-xl sm:text-2xl font-bold border-b border-[#e6cfb3] pb-2">
           Especialidades Tradicionales
@@ -206,6 +210,7 @@
         </div>
       </div>
 
+      <!-- SUBCATEGORÍA B: CLÁSICOS A LA CARTA Y CORTES -->
       <div class="space-y-4 pt-2">
         <h3 class="text-xl sm:text-2xl font-bold border-b border-[#e6cfb3] pb-2">
           Clásicos a la Carta y Cortes
@@ -274,6 +279,7 @@
         </div>
       </div>
 
+      <!-- GALERÍA DEL AMBIENTE CAMPESTRE -->
       <div class="card-panel rounded-2xl p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
@@ -302,33 +308,41 @@
       </div>
     </section>
 
+    <!-- SECCIÓN 3: EVENTOS Y DÍAS ESPECIALES (T05) -->
     <section id="eventos" class="card-panel rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
-      <div>
-        <span class="badge-calido inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
-          Agenda Semanal
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold">Eventos y Días Especiales</h2>
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+          <span class="badge-calido inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+            Agenda Semanal
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Eventos y Días Especiales</h2>
+        </div>
+
+        <div id="selector-eventos" role="group" aria-label="Seleccionar día o evento" class="flex flex-wrap gap-2">
+          <button type="button" data-evento="jueves" class="btn-evento px-4 py-2 rounded-xl text-sm font-bold border border-[#d9822b] transition cursor-pointer">
+            Jueves · Fideos Uchu
+          </button>
+          <button type="button" data-evento="viernes-sabado" class="btn-evento px-4 py-2 rounded-xl text-sm font-bold border border-[#d9822b] transition cursor-pointer">
+            Vie y Sáb · Carta Casera
+          </button>
+          <button type="button" data-evento="domingo" class="btn-evento px-4 py-2 rounded-xl text-sm font-bold border border-[#d9822b] transition cursor-pointer">
+            Domingo · Pampaku (Pronto)
+          </button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-[#fdf6ec] rounded-xl p-5 border border-[#e6cfb3] space-y-2">
-          <span class="text-xs font-bold uppercase text-[#b5442c]">Todos los Jueves</span>
-          <h3 class="text-lg font-extrabold">Jueves de Fideos Uchu (35 Bs)</h3>
-          <p class="text-sm text-stone-700 leading-relaxed">
-            Nuestro ritual semanal con 3 carnes especiales (kawi, costillar de cordero y pollo) más relleno de locoto. ¡Llega temprano para asegurar tu porción!
-          </p>
+      <div id="detalle-evento" class="bg-[#fdf6ec] rounded-2xl p-5 sm:p-6 border border-[#e6cfb3] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="evento-etiqueta" class="text-xs font-bold uppercase tracking-wider text-[#b5442c]"></span>
+          <span id="evento-horario" class="badge-calido text-xs font-bold px-3 py-1 rounded-full"></span>
         </div>
-
-        <div class="bg-[#fdf6ec] rounded-xl p-5 border border-[#e6cfb3] space-y-2">
-          <span class="text-xs font-bold uppercase text-[#b5442c]">Muy Pronto · Domingos</span>
-          <h3 class="text-lg font-extrabold">Pampaku en Horno de Barro</h3>
-          <p class="text-sm text-stone-700 leading-relaxed">
-            Próximamente los días domingos prepararemos auténtico <strong>pampaku mixto de chancho y pollo en horno de barro</strong> para compartir en familia.
-          </p>
-        </div>
+        <h3 id="evento-titulo" class="text-xl sm:text-2xl font-extrabold"></h3>
+        <p id="evento-descripcion" class="text-sm sm:text-base text-stone-700 leading-relaxed"></p>
+        <p id="evento-extra" class="text-sm font-semibold text-[#8d2f1b]"></p>
       </div>
     </section>
 
+    <!-- SECCIÓN 4: UBICACIÓN Y HORARIOS -->
     <section id="ubicacion" class="card-panel rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
       <div class="space-y-2">
         <span class="badge-calido inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
@@ -388,6 +402,7 @@
 
   </main>
 
+  <!-- PIE DE PÁGINA -->
   <footer class="mt-8">
     <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm">
       <p><strong>Proyecto:</strong> Rinconcito Orureño</p>
@@ -395,6 +410,7 @@
     </div>
   </footer>
 
+  <!-- VISOR MODAL DE IMÁGENES -->
   <div id="visor-modal"
        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4"
        role="dialog"
