@@ -1,89 +1,527 @@
+/* =========================================================
+   Paleta "Carnaval de Oruro" — granate, oro, crema de maíz
+   y verde andino, con acentos de aguayo.
+   ========================================================= */
 :root {
-  --bg-crema: #fdf6ec;
-  --bg-tarjeta: #fffdf9;
-  --borde-calido: #e6cfb3;
-  --primario-terracota: #b5442c;
-  --primario-oscuro: #8d2f1b;
-  --acento-mostaza: #d9822b;
-  --texto-principal: #2c1e16;
-  --texto-pie: #f7ebd9;
-  --bg-pie: #3a2419;
+  --bg-pagina: #f8f0e3;          /* crema de maíz, más limpio que el beige anterior */
+  --bg-pagina-2: #f1e3cc;
+  --bg-tarjeta: #fffaf2;
+  --bg-tarjeta-hover: #ffffff;
+  --bg-oscuro: #1c1210;
+  --borde-suave: #e6d3b3;
+  --borde-dorado: #d9a441;
+  --vino-principal: #8b1e2d;     /* granate diablada */
+  --vino-oscuro: #5a121c;
+  --dorado-acento: #e3a72f;      /* oro de bordado */
+  --dorado-claro: #ffd37a;
+  --dorado-fondo: #fbe3ad;
+  --verde-oliva: #1f6343;
+  --verde-fondo: #dcf1e5;
+  --texto-principal: #1e130e;
+  --texto-secundario: #4b3930;
+  --texto-claro: #faf5ee;
+
+  /* Colores del aguayo para las franjas decorativas */
+  --aguayo-1: #c8102e;
+  --aguayo-2: #f28c28;
+  --aguayo-3: #f6c445;
+  --aguayo-4: #2a9d5c;
+  --aguayo-5: #1f5fa8;
+  --aguayo-6: #b0247a;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 104px;      /* que el encabezado fijo no tape los títulos */
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: var(--bg-crema);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-pagina);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(227, 167, 47, 0.10), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(139, 30, 45, 0.06), transparent 45%),
+    linear-gradient(180deg, var(--bg-pagina) 0%, var(--bg-pagina-2) 100%);
+  background-attachment: fixed;
   color: var(--texto-principal);
   margin: 0;
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
-  color: var(--primario-oscuro);
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.005em;
+}
+
+/* =========================================================
+   PRECIOS
+   .font-precio → solo tipografía numérica (no cambia colores)
+   .precio      → etiqueta de precio visible y legible
+   ========================================================= */
+.font-precio {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.precio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  padding: 0.45em 0.9em;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #a32638 0%, var(--vino-oscuro) 100%);
+  color: #ffffff !important;
+  border: 1.5px solid var(--dorado-acento);
+  box-shadow: 0 4px 10px rgba(90, 18, 28, 0.25);
+}
+
+.precio-dorado {
+  background: linear-gradient(135deg, var(--dorado-claro) 0%, var(--dorado-acento) 100%);
+  color: var(--bg-oscuro) !important;
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================
+   IMÁGENES: marco con proporción fija y recorte centrado
+   ========================================================= */
+.media-plato,
+.media-galeria {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-oscuro);
+}
+
+.media-plato   { aspect-ratio: 4 / 3; }
+.media-galeria { aspect-ratio: 4 / 3; }
+
+.img-cubrir {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: var(--foco, center center);
+  transition: transform 0.4s ease;
+}
+
+/* Línea dorada entre la foto y el texto de cada plato */
+.media-plato::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--dorado-acento);
+  z-index: 1;
+}
+
+.card-panel:hover .img-cubrir,
+figure:hover .img-cubrir {
+  transform: scale(1.05);
+}
+
+/* =========================================================
+   BANNER PRINCIPAL
+   ========================================================= */
+.hero-fullscreen {
+  position: relative;
+  min-height: calc(100svh - var(--alto-cabecera));
+  background-color: var(--bg-oscuro);
+  overflow: hidden;
+  border: none;
+}
+
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0.25;
+  filter: blur(2px);
+  transform: scale(1.05);
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(
+    115deg,
+    rgba(28, 18, 16, 0.94) 0%,
+    rgba(28, 18, 16, 0.82) 55%,
+    rgba(139, 30, 45, 0.50) 100%
+  );
+  min-height: calc(100svh - var(--alto-cabecera));
+  border: none;
+}
+
+/* =========================================================
+   ENCABEZADO Y FRANJA DE AGUAYO
+   ========================================================= */
+/* Encabezado granate con el logo en versión clara */
+:root {
+  --alto-cabecera: 112px;        /* main.js lo ajusta al alto real */
+}
+
+body {
+  padding-top: var(--alto-cabecera);
 }
 
 header {
-  background-color: var(--primario-terracota);
-  color: #ffffff;
+  background: linear-gradient(90deg, #5a121c 0%, #8b1e2d 50%, #6e1622 100%);
+  color: var(--texto-claro);
+  border: none;
+  box-shadow: 0 4px 18px rgba(28, 18, 16, 0.24);
+  transition: box-shadow 0.25s ease;
 }
 
-header h1 {
-  color: #ffffff;
+header.compacto {
+  box-shadow: 0 6px 22px rgba(28, 18, 16, 0.38);
 }
 
-nav a {
-  color: #ffffff;
+.logo-cabecera {
+  display: block;
+  height: 82px;
+  width: auto;
+  max-width: 62vw;
+  object-fit: contain;
+  transition: height 0.3s ease;
+  filter: drop-shadow(0 4px 8px rgba(28, 10, 8, 0.4));
+}
+
+header.compacto .logo-cabecera {
+  height: 56px;
+}
+
+@media (max-width: 767px) {
+  .logo-cabecera { height: 60px; }
+  header.compacto .logo-cabecera { height: 44px; }
+}
+
+.nav-principal {
+  scrollbar-width: none;
+}
+.nav-principal::-webkit-scrollbar {
+  display: none;
+}
+
+.enlace-nav {
+  position: relative;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.6rem;
+  color: var(--texto-claro);
   text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
+.enlace-nav::after {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.2rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--dorado-acento);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.enlace-nav:hover,
+.enlace-nav.activo {
+  color: #f6c574;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.enlace-nav:hover::after,
+.enlace-nav.activo::after {
+  transform: scaleX(1);
+}
+
+.btn-reservar {
+  margin-left: 0.35rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 800;
+  color: var(--bg-oscuro);
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--dorado-claro) 0%, var(--dorado-acento) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 6px 14px rgba(28, 10, 8, 0.35);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.btn-reservar:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 767px) {
+  .enlace-nav { padding: 0.4rem 0.7rem; }
+  .enlace-nav::after { left: 0.7rem; right: 0.7rem; }
+}
+
+.franja-aguayo {
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--aguayo-1) 0 28px,
+    var(--aguayo-2) 28px 44px,
+    var(--aguayo-3) 44px 64px,
+    var(--aguayo-4) 64px 84px,
+    var(--aguayo-5) 84px 100px,
+    var(--aguayo-6) 100px 120px
+  );
+}
+
+/* =========================================================
+   TARJETAS
+   ========================================================= */
 .card-panel {
   background-color: var(--bg-tarjeta);
-  border: 1px solid var(--borde-calido);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1.5px solid var(--borde-suave);
+  border-top: 4px solid var(--vino-principal);
+  box-shadow: 0 6px 18px rgba(45, 25, 15, 0.08);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+/* En las tarjetas con foto, la imagen ocupa el borde superior completo */
+.card-panel.card-plato {
+  border-top-width: 1.5px;
 }
 
 .card-panel:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 22px rgba(58, 36, 25, 0.1);
-}
-
-.card-panel img {
-  transition: transform 0.3s ease;
-}
-
-.card-panel:hover img {
-  transform: scale(1.03);
+  transform: translateY(-4px);
+  background-color: var(--bg-tarjeta-hover);
+  border-color: var(--borde-dorado);
+  border-top-color: var(--dorado-acento);
+  box-shadow: 0 14px 28px rgba(45, 25, 15, 0.16);
 }
 
 .badge-calido {
-  background-color: #fce8cf;
-  color: var(--primario-oscuro);
-  border: 1px solid var(--acento-mostaza);
+  background-color: var(--dorado-fondo);
+  color: var(--vino-oscuro);
+  border: 1px solid var(--borde-dorado);
+}
+
+.badge-verde {
+  background-color: var(--verde-fondo);
+  color: var(--verde-oliva);
+  border: 1px solid #7ec49f;
+}
+
+.btn-primario {
+  background: linear-gradient(135deg, #a32638 0%, #6e1622 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(139, 30, 45, 0.34);
+}
+
+.btn-primario:hover {
+  filter: brightness(1.08);
 }
 
 /* Selector de días / eventos (T05) */
 .btn-evento {
-  background-color: #fce8cf;
-  color: var(--primario-oscuro);
+  background-color: var(--dorado-fondo);
+  color: var(--vino-oscuro);
+  border-color: var(--borde-dorado);
 }
 
 .btn-evento:hover {
-  background-color: #f6d5ad;
+  background-color: #f6cf7e;
 }
 
 .btn-evento.activo {
-  background-color: var(--primario-terracota);
+  background: linear-gradient(135deg, #8b1e2d 0%, #5a121c 100%);
   color: #ffffff;
-  border-color: var(--primario-oscuro);
-  box-shadow: 0 4px 12px rgba(141, 47, 27, 0.22);
+  border-color: var(--dorado-acento);
+  box-shadow: 0 6px 16px rgba(90, 18, 28, 0.3);
 }
 
 footer {
-  background-color: var(--bg-pie);
-  color: var(--texto-pie);
-  border-top: 4px solid var(--primario-terracota);
+  background-color: var(--bg-oscuro);
+  color: var(--texto-claro);
+}
+
+/* =========================================================
+   BOTÓN DE MÚSICA (flotante)
+   ========================================================= */
+.btn-musica {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.1rem 0.7rem 0.8rem;
+  border-radius: 999px;
+  border: 2px solid var(--dorado-acento);
+  background: linear-gradient(135deg, #a32638 0%, var(--vino-oscuro) 100%);
+  color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(28, 18, 16, 0.35);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-musica:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn-musica:focus-visible { outline: 3px solid var(--dorado-claro); outline-offset: 3px; }
+
+.btn-musica-icono {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--dorado-acento);
+  color: var(--bg-oscuro);
+}
+
+.btn-musica .icono-on { display: none; }
+.btn-musica.sonando .icono-on { display: block; }
+.btn-musica.sonando .icono-off { display: none; }
+
+/* Mini ecualizador animado mientras suena */
+.ecualizador {
+  display: none;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+.btn-musica.sonando .ecualizador { display: inline-flex; }
+.ecualizador i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--dorado-claro);
+  animation: barra 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.ecualizador i:nth-child(2) { animation-delay: 0.2s; }
+.ecualizador i:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes barra {
+  0%, 100% { transform: scaleY(0.3); }
+  50%      { transform: scaleY(1); }
+}
+
+/* Pulso suave para invitar a activarla (solo cuando está apagada) */
+.btn-musica:not(.sonando)::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid var(--dorado-acento);
+  animation: pulso 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes pulso {
+  0%   { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 0;   transform: scale(1.25); }
+}
+
+@media (max-width: 640px) {
+  .btn-musica { right: 12px; bottom: 12px; padding: 0.55rem; }
+  .btn-musica-texto, .ecualizador { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecualizador i, .btn-musica::after { animation: none; }
+}
+
+/* =========================================================
+   VISOR DE FOTOS
+   ========================================================= */
+.visor-caja {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100svh - 24px);
+  overflow: hidden;              /* sin barra de desplazamiento */
+}
+
+.visor-media {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--bg-oscuro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* La misma foto, difuminada, rellena los costados en lugar de franjas negras */
+.visor-fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(24px) brightness(0.55);
+  transform: scale(1.15);
+}
+
+.visor-img {
+  position: relative;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: min(62svh, 560px);
+  object-fit: contain;
+}
+
+.visor-caja > .p-5 {
+  flex: 0 0 auto;
+}
+
+.visor-cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--dorado-acento);
+  background: rgba(28, 18, 16, 0.85);
+  color: var(--dorado-claro);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.visor-cerrar svg {
+  display: block;
+}
+
+.visor-cerrar:hover {
+  background: var(--vino-principal);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.visor-cerrar:focus-visible {
+  outline: 3px solid var(--dorado-claro);
+  outline-offset: 2px;
+}
+
+@media (max-height: 520px) {
+  .visor-img { max-height: 48svh; }
 }
