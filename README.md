@@ -2,7 +2,7 @@
 
 Página web para **Rinconcito Orureño**, un local de comida casera de tradición orureña ubicado en Cochabamba, Bolivia. El sitio presenta la carta con fotos y precios, la agenda de días especiales, el ambiente campestre del local, la ubicación y los medios de contacto para reservas.
 
-🔗 **Sitio publicado:** _(agregar aquí el enlace cuando la página esté publicada)_
+🔗 **Sitio publicado:** _(https://andres-terrazas-roca-oss.github.io/PW1-Rinconcito-Orureno/)_
 
 ---
 
@@ -94,7 +94,6 @@ La paleta está inspirada en el **Carnaval de Oruro** y en los tejidos de **agua
 - **Teléfonos y reservas:** 72252413 – 63873831.
 - **Ubicación:** Cochabamba, Bolivia ([ver en Google Maps](https://maps.app.goo.gl/GrMigTYYLAMJwQT49)).
 
-> Algunos precios de la carta son estimados de referencia y deben confirmarse con el local antes de publicar.
 
 ---
 
