@@ -4,205 +4,240 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rinconcito Orureño | Comida Casera y Tradición en Cochabamba</title>
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- ENCABEZADO -->
-  <header class="sticky top-0 z-30 shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Rinconcito Orureño</h1>
-        <span class="hidden md:inline-block text-xs font-bold uppercase tracking-wider bg-amber-300 text-stone-950 px-2.5 py-1 rounded-full">
-          Sazón Casera
-        </span>
-      </div>
-      <nav aria-label="Menú principal" class="flex flex-wrap items-center gap-1.5 sm:gap-4 text-sm sm:text-base font-semibold">
-        <a href="#inicio" class="px-2 sm:px-2.5 py-1 rounded-md hover:bg-white/15 transition">Inicio</a>
-        <a href="#menu" class="px-2 sm:px-2.5 py-1 rounded-md hover:bg-white/15 transition">Menú y Fotos</a>
-        <a href="#eventos" class="px-2 sm:px-2.5 py-1 rounded-md hover:bg-white/15 transition">Eventos</a>
-        <a href="#ubicacion" class="px-2 sm:px-2.5 py-1 rounded-md hover:bg-white/15 transition">Ubicación</a>
+  <header id="cabecera" class="fixed top-0 inset-x-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-1 md:gap-6">
+      <h1 class="m-0 shrink-0 self-center md:self-auto">
+        <a href="#inicio" class="block" aria-label="Rinconcito Orureño, ir al inicio">
+          <img src="https://res.cloudinary.com/auyfmqqm/image/upload/v1796888407/logo-rinconcito.webp"
+               width="420" height="171"
+               fetchpriority="high"
+               alt="Rinconcito Orureño"
+               class="logo-cabecera">
+        </a>
+      </h1>
+      <nav aria-label="Menú principal" class="nav-principal flex items-center justify-center md:justify-end gap-1 sm:gap-2 overflow-x-auto md:overflow-visible whitespace-nowrap text-sm sm:text-base lg:text-lg font-semibold -mx-4 px-4 md:mx-0 md:px-0 pb-1 md:pb-0">
+        <a href="#inicio" class="enlace-nav">Inicio</a>
+        <a href="#menu" class="enlace-nav">Menú y Fotos</a>
+        <a href="#eventos" class="enlace-nav">Eventos</a>
+        <a href="#ubicacion" class="enlace-nav">Ubicación</a>
+        <a href="https://wa.me/59172252413?text=Hola%20Rinconcito%20Orure%C3%B1o%2C%20quisiera%20hacer%20una%20reserva."
+           target="_blank" rel="noopener noreferrer" class="btn-reservar hidden md:inline-flex">Reservar</a>
       </nav>
     </div>
+    <div class="franja-aguayo" aria-hidden="true"></div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 sm:py-10 space-y-12">
+  <!-- BANNER PRINCIPAL A PANTALLA COMPLETA -->
+  <section id="inicio" class="hero-fullscreen w-full">
+    <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,w_1600/v1796857130/fideos-uchu.jpg"
+         alt="Fideos Uchu con tres carnes especiales y relleno de locoto en Rinconcito Orureño"
+         class="hero-bg-img">
 
-    <!-- SECCIÓN 1: INICIO -->
-    <section id="inicio" class="card-panel rounded-2xl p-6 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-7 space-y-4">
-        <span class="badge-calido inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-          Auténtica Tradición Orureña · Cochabamba
-        </span>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
-          El verdadero sabor de Oruro que reúne a toda la mesa
-        </h2>
-        <p class="text-base sm:text-lg leading-relaxed text-stone-700">
-          Platos generosos, recetas caseras preparadas al momento y un amplio patio con áreas verdes para compartir sin prisas. Ven por el aroma a cocina tradicional y quédate por el calor de hogar.
-        </p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="#menu" class="bg-[#b5442c] text-white font-bold px-5 py-3 rounded-xl hover:opacity-95 transition">
-            Explorar Todos los Platos
-          </a>
-          <a href="#ubicacion" class="badge-calido font-bold px-5 py-3 rounded-xl hover:opacity-90 transition">
-            Cómo Llegar
-          </a>
-        </div>
-        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-[#e6cfb3] text-center sm:text-left">
-          <div>
-            <p class="text-lg sm:text-xl font-extrabold text-[#b5442c]">35 Bs</p>
-            <p class="text-xs text-stone-600">Jueves de Fideos Uchu</p>
-          </div>
-          <div>
-            <p class="text-lg sm:text-xl font-extrabold text-[#b5442c]">Jue – Dom</p>
-            <p class="text-xs text-stone-600">Desde las 10:00 AM</p>
-          </div>
-          <div>
-            <p class="text-lg sm:text-xl font-extrabold text-[#b5442c]">Al aire libre</p>
-            <p class="text-xs text-stone-600">Jardín y mesas familiares</p>
-          </div>
-        </div>
-      </div>
+    <div class="hero-overlay w-full flex items-center py-8 sm:py-12">
+      <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center text-white">
 
-      <div class="lg:col-span-5">
-        <figure class="rounded-2xl overflow-hidden border border-[#e6cfb3] shadow-md bg-white">
-          <img src="assets/fideos-uchu.jpg"
-               alt="Fideos Uchu con tres carnes especiales y relleno de locoto en Rinconcito Orureño"
-               class="w-full h-64 sm:h-72 object-cover">
-          <figcaption class="p-3.5 bg-[#3a2419] text-[#f7ebd9] text-xs sm:text-sm flex items-center justify-between">
-            <span>🔥 El favorito de la semana (Solo Jueves)</span>
-            <strong class="text-amber-300">35 Bs</strong>
-          </figcaption>
-        </figure>
+        <div class="lg:col-span-6 space-y-5">
+          <span class="inline-block text-xs sm:text-sm font-bold uppercase tracking-widest bg-[#e09f3e] text-[#1b110e] px-4 py-1.5 rounded-full shadow">
+            Auténtica Tradición Orureña · Cochabamba
+          </span>
+
+          <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] text-white">
+            El verdadero sabor de <span class="text-[#f6c574] italic">Oruro</span> que reúne a toda la mesa
+          </h2>
+
+          <p class="text-base sm:text-lg lg:text-xl leading-relaxed text-[#ede2d5]">
+            Platos generosos, recetas caseras preparadas al momento y un amplio patio con áreas verdes para compartir sin prisas. Ven por el aroma a cocina tradicional y quédate por el calor de hogar.
+          </p>
+
+          <div class="flex flex-wrap gap-3.5 pt-2">
+            <a href="#menu" class="btn-primario font-bold px-6 py-3.5 rounded-xl text-base sm:text-lg transition">
+              Explorar Todos los Platos
+            </a>
+            <a href="#ubicacion" class="bg-white/10 hover:bg-white/20 border border-[#e09f3e]/60 text-[#fff3d6] font-bold px-6 py-3.5 rounded-xl text-base sm:text-lg transition">
+              Cómo Llegar
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-5 border-t border-white/15">
+            <div class="bg-black/35 rounded-xl p-3.5 border border-white/10">
+              <p class="precio precio-dorado text-lg sm:text-2xl">35 Bs</p>
+              <p class="text-xs sm:text-sm text-[#d6c7b8]">Jueves de Fideos Uchu</p>
+            </div>
+            <div class="bg-black/35 rounded-xl p-3.5 border border-white/10">
+              <p class="text-base sm:text-2xl font-extrabold text-[#74c69d] whitespace-nowrap">Jue – Dom</p>
+              <p class="text-xs sm:text-sm text-[#d6c7b8]">Desde las 10:00 AM</p>
+            </div>
+            <div class="bg-black/35 rounded-xl p-3.5 border border-white/10">
+              <p class="text-base sm:text-2xl font-extrabold text-white">Al aire libre</p>
+              <p class="text-xs sm:text-sm text-[#d6c7b8]">Jardín y mesas familiares</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex justify-center">
+          <figure class="w-full max-w-[520px] rounded-2xl overflow-hidden border-2 border-[#e09f3e]/80 shadow-2xl bg-[#271813]">
+            <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_1040/v1796857130/fideos-uchu.jpg"
+                 alt="Fideos Uchu con tres carnes especiales y relleno de locoto en Rinconcito Orureño"
+                 class="w-full aspect-[4/3] object-cover object-center">
+            <figcaption class="p-4 sm:px-5 bg-[#1b110e] text-[#faf5ee] text-sm sm:text-base flex items-center justify-between gap-2">
+              <span class="font-medium">🔥 El favorito de la semana (Solo Jueves)</span>
+              <strong class="precio precio-dorado text-lg sm:text-xl shrink-0">35 Bs</strong>
+            </figcaption>
+          </figure>
+        </div>
+
       </div>
-    </section>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL AL HACER SCROLL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16">
 
     <!-- SECCIÓN 2: MENÚ COMPLETO Y FOTOS -->
-    <section id="menu" class="space-y-8">
-      <div class="space-y-2">
-        <span class="badge-calido inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+    <section id="menu" class="space-y-10">
+      <div class="card-panel rounded-2xl p-6 sm:p-8 shadow-sm space-y-2">
+        <span class="badge-verde inline-block text-xs sm:text-sm font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
           Carta Tradicional y Clásicos
         </span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold">Nuestros Platos y Fotos</h2>
-        <p class="text-sm sm:text-base text-stone-700 max-w-2xl">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#7c1d28]">Nuestros Platos y Fotos</h2>
+        <p class="text-base sm:text-lg text-[#59463e] max-w-2xl">
           Preparados con sazón casera y porciones abundantes. Elige tu antojo del día y acompáñalo con cerveza bien fría o refrescos naturales.
         </p>
       </div>
 
       <!-- SUBCATEGORÍA A: ESPECIALIDADES TRADICIONALES -->
-      <div class="space-y-4">
-        <h3 class="text-xl sm:text-2xl font-bold border-b border-[#e6cfb3] pb-2">
+      <div class="space-y-5">
+        <h3 class="text-2xl sm:text-3xl font-bold text-[#231712] border-b-2 border-[#e09f3e] pb-2">
           Especialidades Tradicionales
         </h3>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <article class="card-panel rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <article class="card-panel card-plato rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="assets/fideos-uchu.jpg"
-                   alt="Fideos Uchu con kawi, costillar de cordero, pollo y relleno de locoto"
-                   class="w-full h-48 object-cover">
-              <div class="p-5 space-y-2">
+              <div class="media-plato">
+                <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_800/v1796857130/fideos-uchu.jpg"
+                     alt="Fideos Uchu con kawi, costillar de cordero, pollo y relleno de locoto"
+                     class="img-cubrir" loading="lazy">
+              </div>
+              <div class="p-5 sm:p-6 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="badge-calido text-xs font-bold px-2.5 py-0.5 rounded-full">Solo Jueves · 35 Bs</span>
-                  <span class="text-xs font-semibold text-[#b5442c]">¡Imperdible!</span>
+                  <span class="badge-calido text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full">Solo Jueves</span>
+                  <span class="precio text-base sm:text-lg">35 Bs</span>
                 </div>
-                <h4 class="text-lg font-extrabold">Fideos Uchu</h4>
-                <p class="text-sm leading-relaxed text-stone-700">
+                <h4 class="text-2xl font-bold text-[#231712]">Fideos Uchu</h4>
+                <p class="text-sm sm:text-base leading-relaxed text-[#59463e]">
                   Servido humeante en plato de barro con <strong>3 carnes especiales</strong> —jugoso kawi, costillar de cordero y pollo— acompañado de fideo, chuño, arvejas y su infaltable <strong>relleno de locoto</strong>.
                 </p>
               </div>
             </div>
           </article>
 
-          <article class="card-panel rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
+          <article class="card-panel card-plato rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="assets/conejo-lambreado.jpg"
-                   alt="Conejo lambreado doradito con papa, chuño, arroz y ensalada"
-                   class="w-full h-48 object-cover">
-              <div class="p-5 space-y-2">
+              <div class="media-plato">
+                <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_800/v1796857126/conejo-lambreado.jpg"
+                     alt="Conejo lambreado doradito con papa, chuño, arroz y ensalada"
+                     class="img-cubrir" loading="lazy">
+              </div>
+              <div class="p-5 sm:p-6 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="badge-calido text-xs font-bold px-2.5 py-0.5 rounded-full">Especialidad</span>
-                  <span class="text-xs text-stone-500">Crocante y jugoso</span>
+                  <span class="badge-verde text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full">Especialidad</span>
+                  <span class="precio text-base sm:text-lg">60 Bs</span>
                 </div>
-                <h4 class="text-lg font-extrabold">Conejo Lambreado</h4>
-                <p class="text-sm leading-relaxed text-stone-700">
+                <h4 class="text-2xl font-bold text-[#231712]">Conejo Lambreado</h4>
+                <p class="text-sm sm:text-base leading-relaxed text-[#59463e]">
                   Dorado a la perfección para lograr una capa crocante por fuera y carne tierna por dentro. Acompañado de arroz graneado, papa, chuño phuti, ensalada fresca y llajwa casera.
                 </p>
               </div>
             </div>
           </article>
 
-          <article class="card-panel rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
+          <article class="card-panel card-plato rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="assets/pato.jpg"
-                   alt="Pato dorado servido con arroz, fideo y ensalada criolla"
-                   class="w-full h-48 object-cover">
-              <div class="p-5 space-y-2">
+              <div class="media-plato">
+                <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_800/v1796857146/brazuelo.jpg"
+                     alt="Pato dorado de piel crujiente con fideo, papa y ensalada criolla"
+                     class="img-cubrir" loading="lazy">
+              </div>
+              <div class="p-5 sm:p-6 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="badge-calido text-xs font-bold px-2.5 py-0.5 rounded-full">Sabor Festivo</span>
-                  <span class="text-xs text-stone-500">Piel crujiente</span>
+                  <span class="badge-calido text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full">Sabor Festivo</span>
+                  <span class="precio text-base sm:text-lg">70 Bs</span>
                 </div>
-                <h4 class="text-lg font-extrabold">Pato Dorado</h4>
-                <p class="text-sm leading-relaxed text-stone-700">
-                  Sazonado con recetas tradicionales de la casa y dorado hasta conseguir una piel crujiente llena de sabor, servido con arroz, fideo y zarza fresca.
+                <h4 class="text-2xl font-bold text-[#231712]">Pato Dorado</h4>
+                <p class="text-sm sm:text-base leading-relaxed text-[#59463e]">
+                  Sazonado con recetas tradicionales de la casa y dorado hasta conseguir una piel crujiente llena de sabor, servido con fideo, papa y zarza fresca.
                 </p>
               </div>
             </div>
           </article>
 
-          <article class="card-panel rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
+          <article class="card-panel card-plato rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="assets/charque.jpg"
-                   alt="Charque orureño con mote, papa, huevo duro y quesillo"
-                   class="w-full h-48 object-cover">
-              <div class="p-5 space-y-2">
+              <div class="media-plato">
+                <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_800/v1796857125/charque.jpg"
+                     alt="Charque orureño frito y crocante con arroz, papas y mote"
+                     class="img-cubrir" loading="lazy">
+              </div>
+              <div class="p-5 sm:p-6 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="badge-calido text-xs font-bold px-2.5 py-0.5 rounded-full">100% Orureño</span>
-                  <span class="text-xs text-stone-500">Abundante</span>
+                  <span class="badge-calido text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full">100% Orureño</span>
+                  <span class="precio text-base sm:text-lg">60 Bs</span>
                 </div>
-                <h4 class="text-lg font-extrabold">Charque Orureño</h4>
-                <p class="text-sm leading-relaxed text-stone-700">
-                  Carne deshidratada y dorada al punto exacto para conservar su textura crocante, servida sobre abundante mote de maíz, papas con cáscara, huevo duro y quesillo fresco.
+                <h4 class="text-2xl font-bold text-[#231712]">Charque Orureño</h4>
+                <p class="text-sm sm:text-base leading-relaxed text-[#59463e]">
+                  Carne deshidratada y frita al punto exacto para conservar su textura crocante, servida con arroz graneado, papas con cáscara y mote de maíz.
                 </p>
               </div>
             </div>
           </article>
 
-          <article class="card-panel rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
+          <article class="card-panel card-plato rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="assets/thimpu.jpg"
-                   alt="Thimpu tradicional servido con arroz, papa y chuño"
-                   class="w-full h-48 object-cover">
-              <div class="p-5 space-y-2">
+              <div class="media-plato">
+                <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_800/v1796857157/thimpu.jpg"
+                     alt="Thimpu de cordero con papa y ensalada"
+                     class="img-cubrir" loading="lazy">
+              </div>
+              <div class="p-5 sm:p-6 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="badge-calido text-xs font-bold px-2.5 py-0.5 rounded-full">Sazón de Hogar</span>
-                  <span class="text-xs text-stone-500">Cocción lenta</span>
+                  <span class="badge-verde text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full">Sazón de Hogar</span>
+                  <span class="precio text-base sm:text-lg">45 Bs</span>
                 </div>
-                <h4 class="text-lg font-extrabold">Thimpu</h4>
-                <p class="text-sm leading-relaxed text-stone-700">
-                  Carne tierna cocida a fuego lento con todo el aroma de la cocina tradicional boliviana, acompañada de arroz, papa, chuño y su toque de ají casero.
+                <h4 class="text-2xl font-bold text-[#231712]">Thimpu</h4>
+                <p class="text-sm sm:text-base leading-relaxed text-[#59463e]">
+                  Cordero tierno cocido a fuego lento al estilo tradicional, acompañado de papa, chuño, arroz y su infaltable salsa de ají casero.
                 </p>
               </div>
             </div>
           </article>
 
-          <article class="card-panel rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
+          <article class="card-panel card-plato rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="assets/tostadita.jpg"
-                   alt="Tostadita crocante acompañada de ensalada fresca y guarniciones"
-                   class="w-full h-48 object-cover">
-              <div class="p-5 space-y-2">
+              <div class="media-plato">
+                <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_800/v1796857159/tostadita.jpg"
+                     alt="Tostadita dorada con arroz, papa y ensalada criolla"
+                     class="img-cubrir" loading="lazy">
+              </div>
+              <div class="p-5 sm:p-6 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="badge-calido text-xs font-bold px-2.5 py-0.5 rounded-full">Especialidad</span>
-                  <span class="text-xs text-stone-500">Doradita</span>
+                  <span class="badge-calido text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full">Especialidad</span>
+                  <span class="precio text-base sm:text-lg">50 Bs</span>
                 </div>
-                <h4 class="text-lg font-extrabold">Tostadita</h4>
-                <p class="text-sm leading-relaxed text-stone-700">
-                  Cortes dorados y bien sazonados con textura crocante, servidos con guarniciones tradicionales y ensalada criolla recién picada.
+                <h4 class="text-2xl font-bold text-[#231712]">Tostadita</h4>
+                <p class="text-sm sm:text-base leading-relaxed text-[#59463e]">
+                  Trozos de carne dorados y bien sazonados con textura crocante, servidos con arroz graneado, papa y ensalada criolla recién picada.
                 </p>
               </div>
             </div>
@@ -211,67 +246,127 @@
       </div>
 
       <!-- SUBCATEGORÍA B: CLÁSICOS A LA CARTA Y CORTES -->
-      <div class="space-y-4 pt-2">
-        <h3 class="text-xl sm:text-2xl font-bold border-b border-[#e6cfb3] pb-2">
+      <div class="space-y-5 pt-2">
+        <h3 class="text-2xl sm:text-3xl font-bold text-[#231712] border-b-2 border-[#e09f3e] pb-2">
           Clásicos a la Carta y Cortes
         </h3>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <article class="card-panel rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <article class="card-panel card-plato rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="assets/pique.jpg"
-                   alt="Pique macho abundante con carne, salchicha, papas, huevo y verduras"
-                   class="w-full h-44 object-cover">
-              <div class="p-4 space-y-1.5">
-                <span class="badge-calido text-xs font-bold px-2 py-0.5 rounded-full">Para compartir</span>
-                <h4 class="text-lg font-extrabold">Pique</h4>
-                <p class="text-sm text-stone-700">
-                  Trozos jugosos de carne, salchicha, papas fritas doradas, cebolla, tomate, locoto, huevo duro y salsas.
+              <div class="media-plato">
+                <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_800/v1796857153/pique.jpg"
+                     alt="Pique 1/2 abundante con carne, salchicha, papas, huevo y verduras"
+                     class="img-cubrir" loading="lazy">
+              </div>
+              <div class="p-5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="badge-calido text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full">Para compartir</span>
+                  <span class="precio text-base sm:text-lg">70 Bs</span>
+                </div>
+                <h4 class="text-2xl font-bold text-[#231712]">Pique (1/2)</h4>
+                <p class="text-sm sm:text-base text-[#59463e]">
+                  Porción de 1/2 con trozos jugosos de carne, salchicha, papas fritas doradas, cebolla, tomate, locoto, huevo duro y salsas.
                 </p>
               </div>
             </div>
           </article>
 
-          <article class="card-panel rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
+          <article class="card-panel card-plato rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="assets/planchita.jpg"
-                   alt="Planchita con carnes a la plancha, chorizo, huevos fritos, plátano y papas"
-                   class="w-full h-44 object-cover">
-              <div class="p-4 space-y-1.5">
-                <span class="badge-calido text-xs font-bold px-2 py-0.5 rounded-full">Contundente</span>
-                <h4 class="text-lg font-extrabold">Planchita</h4>
-                <p class="text-sm text-stone-700">
-                  Carnes a la plancha, chorizo, huevos montados, plátano frito y papas doradas servidas bien calientes.
+              <div class="media-plato">
+                <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_800/v1796857141/planchita.jpg"
+                     alt="Planchita 1/2 con carnes a la plancha, chorizo, huevos fritos, plátano y papas"
+                     class="img-cubrir" loading="lazy">
+              </div>
+              <div class="p-5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="badge-verde text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full">Contundente</span>
+                  <span class="precio text-base sm:text-lg">70 Bs</span>
+                </div>
+                <h4 class="text-2xl font-bold text-[#231712]">Planchita (1/2)</h4>
+                <p class="text-sm sm:text-base text-[#59463e]">
+                  Porción de 1/2 con carnes a la plancha, chorizo, huevos montados, plátano frito y papas doradas servidas bien calientes.
                 </p>
               </div>
             </div>
           </article>
 
-          <article class="card-panel rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
+          <article class="card-panel card-plato rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="assets/brazuelo-costillar.jpg"
-                   alt="Brazuelo y costillar dorado con arroz, papa y ensalada fresca"
-                   class="w-full h-44 object-cover">
-              <div class="p-4 space-y-1.5">
-                <span class="badge-calido text-xs font-bold px-2 py-0.5 rounded-full">Cortes Dorados</span>
-                <h4 class="text-lg font-extrabold">Brazuelo y Costillar</h4>
-                <p class="text-sm text-stone-700">
-                  Cortes seleccionados dorados con piel crocante y carne suave, acompañados de arroz, papa y ensalada.
+              <div class="media-plato">
+                <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_800/v1796857132/pato.jpg"
+                     alt="Brazuelo de cordero dorado con arroz y ensalada criolla"
+                     class="img-cubrir" loading="lazy">
+              </div>
+              <div class="p-5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="badge-calido text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full">Corte Dorado</span>
+                  <span class="precio text-base sm:text-lg">60 Bs</span>
+                </div>
+                <h4 class="text-2xl font-bold text-[#231712]">Brazuelo</h4>
+                <p class="text-sm sm:text-base text-[#59463e]">
+                  Brazuelo de cordero dorado al horno, tierno y jugoso junto al hueso, acompañado de arroz graneado, ensalada criolla y llajwa.
                 </p>
               </div>
             </div>
           </article>
 
-          <article class="card-panel rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
+          <article class="card-panel card-plato rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="assets/lomito.jpg"
-                   alt="Lomito montado acompañado de guarniciones y bebidas frías"
-                   class="w-full h-44 object-cover">
-              <div class="p-4 space-y-1.5">
-                <span class="badge-calido text-xs font-bold px-2 py-0.5 rounded-full">Clásico</span>
-                <h4 class="text-lg font-extrabold">Lomito y Bebidas</h4>
-                <p class="text-sm text-stone-700">
-                  Jugoso lomito montado a la plancha con guarniciones caseras. Además contamos con <strong>cerveza bien fría y refrescos</strong>.
+              <div class="media-plato">
+                <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_800/v1796857128/costillar.jpg"
+                     alt="Costillar dorado servido con guarniciones tradicionales"
+                     class="img-cubrir" loading="lazy">
+              </div>
+              <div class="p-5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="badge-calido text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full">Corte Dorado</span>
+                  <span class="precio text-base sm:text-lg">60 Bs</span>
+                </div>
+                <h4 class="text-2xl font-bold text-[#231712]">Costillar</h4>
+                <p class="text-sm sm:text-base text-[#59463e]">
+                  Costillar dorado al punto con sabor casero, servido bien caliente con guarniciones tradicionales y llajwa.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card-panel card-plato rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="media-plato">
+                <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_800/v1796857155/planchita-2.jpg"
+                     alt="Planchita entera con carnes, chorizo, plátano frito y ensalada"
+                     class="img-cubrir" loading="lazy">
+              </div>
+              <div class="p-5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="badge-verde text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full">Para 2 a 3 personas</span>
+                  <span class="precio text-base sm:text-lg">130 Bs</span>
+                </div>
+                <h4 class="text-2xl font-bold text-[#231712]">Planchita (Entera)</h4>
+                <p class="text-sm sm:text-base text-[#59463e]">
+                  Porción completa para compartir con variedad de carnes a la plancha, chorizo, plátano frito, papas doradas y ensalada fresca.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card-panel card-plato rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="media-plato">
+                <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_800/v1796857144/bebidas.jpg"
+                     alt="Cervezas bien frías y refrescos para acompañar los platos"
+                     class="img-cubrir" loading="lazy">
+              </div>
+              <div class="p-5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="badge-calido text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full">Acompañamiento</span>
+                  <span class="text-xs sm:text-sm font-semibold text-[#7a645a]">Bien frías</span>
+                </div>
+                <h4 class="text-2xl font-bold text-[#231712]">Bebidas y Cervezas</h4>
+                <p class="text-sm sm:text-base text-[#59463e]">
+                  Cerveza bien fría y refrescos para acompañar tus platos en familia o con amigos.
                 </p>
               </div>
             </div>
@@ -280,29 +375,70 @@
       </div>
 
       <!-- GALERÍA DEL AMBIENTE CAMPESTRE -->
-      <div class="card-panel rounded-2xl p-6 space-y-4">
+      <div class="card-panel rounded-2xl p-6 sm:p-8 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h3 class="text-xl font-extrabold">Un Rincón Campestre para Disfrutar en Familia</h3>
-            <p class="text-sm text-stone-700">Áreas verdes, sombra, mesas amplias al aire libre y atención cercana.</p>
+            <h3 class="text-2xl sm:text-3xl font-bold text-[#7c1d28]">Un Rincón Campestre para Disfrutar en Familia</h3>
+            <p class="text-sm sm:text-base text-[#59463e]">Áreas verdes, sombra, mesas amplias al aire libre, horno de barro y atención cercana.</p>
           </div>
-          <span class="badge-calido text-xs font-bold px-3 py-1 rounded-full self-start sm:self-auto">
+          <span class="badge-verde text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full self-start sm:self-auto">
             Ambiente 100% Familiar
           </span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <figure class="rounded-xl overflow-hidden border border-[#e6cfb3]">
-            <img src="assets/jardin-1.jpg" alt="Jardines y áreas verdes de Rinconcito Orureño" class="w-full h-44 object-cover">
-            <figcaption class="p-2.5 text-xs font-medium bg-[#fdf6ec]">Jardines y césped natural para descansar</figcaption>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <figure class="rounded-xl overflow-hidden border border-[#ead8c0]">
+            <div class="media-galeria">
+              <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_720/v1796857164/jardin-1.jpg"
+                   alt="Jardines y senderos de piedra en Rinconcito Orureño"
+                   class="img-cubrir" loading="lazy">
+            </div>
+            <figcaption class="p-3 text-sm font-semibold bg-[#faf5ee] text-[#231712]">Jardines y senderos campestres</figcaption>
           </figure>
-          <figure class="rounded-xl overflow-hidden border border-[#e6cfb3]">
-            <img src="assets/patio-mesas.jpg" alt="Mesas familiares bajo techo al aire libre" class="w-full h-44 object-cover">
-            <figcaption class="p-2.5 text-xs font-medium bg-[#fdf6ec]">Mesas amplias para familias y amigos</figcaption>
+
+          <figure class="rounded-xl overflow-hidden border border-[#ead8c0]">
+            <div class="media-galeria">
+              <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_720/v1796857172/patio-mesas.jpg"
+                   alt="Mesas familiares bajo techo junto al jardín"
+                   class="img-cubrir" loading="lazy">
+            </div>
+            <figcaption class="p-3 text-sm font-semibold bg-[#faf5ee] text-[#231712]">Mesas amplias bajo techo</figcaption>
           </figure>
-          <figure class="rounded-xl overflow-hidden border border-[#e6cfb3]">
-            <img src="assets/fachada-local.jpg" alt="Ingreso del local con pizarra de platos del día" class="w-full h-44 object-cover">
-            <figcaption class="p-2.5 text-xs font-medium bg-[#fdf6ec]">Ingreso al local y pizarra con platos del día</figcaption>
+
+          <figure class="rounded-xl overflow-hidden border border-[#ead8c0]">
+            <div class="media-galeria">
+              <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_720/v1796857161/fachada-local.jpg"
+                   alt="Ingreso del local con pizarra de platos del día"
+                   class="img-cubrir" loading="lazy">
+            </div>
+            <figcaption class="p-3 text-sm font-semibold bg-[#faf5ee] text-[#231712]">Ingreso al local y pizarra del día</figcaption>
+          </figure>
+
+          <figure class="rounded-xl overflow-hidden border border-[#ead8c0]">
+            <div class="media-galeria">
+              <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_720/v1796857170/pasillo-plantas.jpg"
+                   alt="Pasillo techado con plantas ornamentales hacia el patio"
+                   class="img-cubrir" loading="lazy">
+            </div>
+            <figcaption class="p-3 text-sm font-semibold bg-[#faf5ee] text-[#231712]">Pasillo con plantas y sombra natural</figcaption>
+          </figure>
+
+          <figure class="rounded-xl overflow-hidden border border-[#ead8c0]">
+            <div class="media-galeria">
+              <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_720/v1796857165/jardin-2.jpg"
+                   alt="Área verde con parra y vista hacia las montañas"
+                   class="img-cubrir" loading="lazy">
+            </div>
+            <figcaption class="p-3 text-sm font-semibold bg-[#faf5ee] text-[#231712]">Áreas verdes y vista campestre</figcaption>
+          </figure>
+
+          <figure class="rounded-xl overflow-hidden border border-[#ead8c0]">
+            <div class="media-galeria">
+              <img src="https://res.cloudinary.com/htm1ro0s/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:3,w_720/v1796857167/jardin-3.jpg"
+                   alt="Jardín y mesas al aire libre en Rinconcito Orureño"
+                   class="img-cubrir" loading="lazy">
+            </div>
+            <figcaption class="p-3 text-sm font-semibold bg-[#faf5ee] text-[#231712]">Espacio verde para compartir</figcaption>
           </figure>
         </div>
       </div>
@@ -312,55 +448,55 @@
     <section id="eventos" class="card-panel rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <span class="badge-calido inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+          <span class="badge-calido inline-block text-xs sm:text-sm font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2">
             Agenda Semanal
           </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold">Eventos y Días Especiales</h2>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#7c1d28]">Eventos y Días Especiales</h2>
         </div>
 
-        <div id="selector-eventos" role="group" aria-label="Seleccionar día o evento" class="flex flex-wrap gap-2">
-          <button type="button" data-evento="jueves" class="btn-evento px-4 py-2 rounded-xl text-sm font-bold border border-[#d9822b] transition cursor-pointer">
+        <div id="selector-eventos" role="group" aria-label="Seleccionar día o evento" class="flex flex-wrap gap-2.5">
+          <button type="button" data-evento="jueves" class="btn-evento px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold border transition cursor-pointer">
             Jueves · Fideos Uchu
           </button>
-          <button type="button" data-evento="viernes-sabado" class="btn-evento px-4 py-2 rounded-xl text-sm font-bold border border-[#d9822b] transition cursor-pointer">
+          <button type="button" data-evento="viernes-sabado" class="btn-evento px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold border transition cursor-pointer">
             Vie y Sáb · Carta Casera
           </button>
-          <button type="button" data-evento="domingo" class="btn-evento px-4 py-2 rounded-xl text-sm font-bold border border-[#d9822b] transition cursor-pointer">
+          <button type="button" data-evento="domingo" class="btn-evento px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold border transition cursor-pointer">
             Domingo · Pampaku (Pronto)
           </button>
         </div>
       </div>
 
-      <div id="detalle-evento" class="bg-[#fdf6ec] rounded-2xl p-5 sm:p-6 border border-[#e6cfb3] space-y-3">
+      <div id="detalle-evento" class="bg-[#faf5ee] rounded-2xl p-5 sm:p-7 border border-[#ead8c0] space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="evento-etiqueta" class="text-xs font-bold uppercase tracking-wider text-[#b5442c]"></span>
-          <span id="evento-horario" class="badge-calido text-xs font-bold px-3 py-1 rounded-full"></span>
+          <span id="evento-etiqueta" class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#7c1d28]"></span>
+          <span id="evento-horario" class="badge-calido font-precio text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full"></span>
         </div>
-        <h3 id="evento-titulo" class="text-xl sm:text-2xl font-extrabold"></h3>
-        <p id="evento-descripcion" class="text-sm sm:text-base text-stone-700 leading-relaxed"></p>
-        <p id="evento-extra" class="text-sm font-semibold text-[#8d2f1b]"></p>
+        <h3 id="evento-titulo" class="text-2xl sm:text-3xl font-bold text-[#231712]"></h3>
+        <p id="evento-descripcion" class="text-base sm:text-lg text-[#59463e] leading-relaxed"></p>
+        <p id="evento-extra" class="text-sm sm:text-base font-bold text-[#571119]"></p>
       </div>
     </section>
 
     <!-- SECCIÓN 4: UBICACIÓN Y HORARIOS -->
     <section id="ubicacion" class="card-panel rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
       <div class="space-y-2">
-        <span class="badge-calido inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+        <span class="badge-verde inline-block text-xs sm:text-sm font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
           ¿Cómo Llegar?
         </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold">Ubicación y Horarios</h2>
-        <p class="text-sm sm:text-base text-stone-700">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#7c1d28]">Ubicación y Horarios</h2>
+        <p class="text-base sm:text-lg text-[#59463e]">
           Ven a disfrutar de nuestros platos caseros y áreas verdes de jueves a domingo desde las 10:00 AM.
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div class="lg:col-span-7">
-          <div class="rounded-2xl overflow-hidden border border-[#e6cfb3] shadow-sm bg-white h-full">
+          <div class="rounded-2xl overflow-hidden border border-[#ead8c0] shadow-sm bg-white h-full">
             <iframe
               title="Ubicación de RINCONCITO ORUREÑO en Google Maps"
               src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3807.0373983030977!2d-66.3009956!3d-17.4099928!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93e30d4908b34e93%3A0xb5e7315e06fca42e!2sRINCONCITO%20ORURE%C3%91O!5e0!3m2!1ses!2sbo!4v1796682815010!5m2!1ses!2sbo"
-              class="w-full h-64 sm:h-72 lg:h-full min-h-[270px] border-0"
+              class="w-full h-72 sm:h-80 lg:h-full min-h-[290px] border-0"
               allowfullscreen=""
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade">
@@ -368,31 +504,31 @@
           </div>
         </div>
 
-        <div class="lg:col-span-5 bg-[#fdf6ec] rounded-2xl p-5 sm:p-6 border border-[#e6cfb3] flex flex-col justify-between space-y-5">
-          <div class="space-y-4 text-sm sm:text-base">
+        <div class="lg:col-span-5 bg-[#faf5ee] rounded-2xl p-5 sm:p-6 border border-[#ead8c0] flex flex-col justify-between space-y-5">
+          <div class="space-y-4 text-base sm:text-lg">
             <div>
-              <h3 class="font-bold text-[#9c341e]">Establecimiento</h3>
-              <p class="text-stone-800">RINCONCITO ORUREÑO · Cochabamba, Bolivia</p>
+              <h3 class="text-xl font-bold text-[#7c1d28]">Establecimiento</h3>
+              <p class="text-[#231712]">RINCONCITO ORUREÑO · Cochabamba, Bolivia</p>
             </div>
             <div>
-              <h3 class="font-bold text-[#9c341e]">Horario de Atención</h3>
-              <p class="text-stone-800">Jueves a domingo a partir de las 10:00 AM</p>
+              <h3 class="text-xl font-bold text-[#7c1d28]">Horario de Atención</h3>
+              <p class="text-[#231712]">Jueves a domingo a partir de las 10:00 AM</p>
             </div>
             <div>
-              <h3 class="font-bold text-[#9c341e]">Teléfonos / Reservas</h3>
-              <p class="text-stone-800">72252413 – 63873831</p>
+              <h3 class="text-xl font-bold text-[#7c1d28]">Teléfonos / Reservas</h3>
+              <p class="font-precio text-[#231712] font-bold">72252413 – 63873831</p>
             </div>
           </div>
 
           <div class="flex flex-col sm:flex-row gap-3 pt-2">
             <a href="https://maps.app.goo.gl/GrMigTYYLAMJwQT49"
                target="_blank" rel="noopener noreferrer"
-               class="flex-1 text-center bg-[#b5442c] text-white font-bold py-3 px-4 rounded-xl hover:opacity-95 transition">
+               class="btn-primario flex-1 text-center font-bold py-3.5 px-4 rounded-xl text-base transition">
               Abrir en Google Maps
             </a>
             <a href="https://wa.me/59172252413?text=Hola%20Rinconcito%20Orure%C3%B1o%2C%20quisiera%20saber%20c%C3%B3mo%20llegar."
                target="_blank" rel="noopener noreferrer"
-               class="flex-1 text-center badge-calido font-bold py-3 px-4 rounded-xl hover:opacity-90 transition">
+               class="bg-[#2d6a4f] hover:bg-[#22523d] text-white flex-1 text-center font-bold py-3.5 px-4 rounded-xl text-base transition">
               Consultar por WhatsApp
             </a>
           </div>
@@ -404,34 +540,50 @@
 
   <!-- PIE DE PÁGINA -->
   <footer class="mt-8">
-    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm">
+    <div class="franja-aguayo" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm sm:text-base">
       <p><strong>Proyecto:</strong> Rinconcito Orureño</p>
       <p><strong>Integrantes:</strong> Cesar Andres Terrazas Roca y Brenda Alieta Ricaldez Aguilar</p>
     </div>
+    <p class="max-w-7xl mx-auto px-4 sm:px-6 pb-5 text-xs text-[#bfae9f]">
+      Música de fondo: «Contigo», versión instrumental en requinto · Diego Barrera.
+    </p>
   </footer>
+
+  <!-- MÚSICA DE FONDO -->
+  <audio id="musica-fondo" loop preload="none">
+    <source src="https://res.cloudinary.com/htm1ro0s/video/upload/contigo-requinto.mp3" type="audio/mpeg">
+    <source src="musica/contigo-requinto.mp3" type="audio/mpeg">
+  </audio>
+
+  <button type="button" id="btn-musica" class="btn-musica" aria-pressed="false" aria-label="Activar música de fondo" title="Activar música">
+    <span class="btn-musica-icono" aria-hidden="true">
+      <svg class="icono-on" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+      <svg class="icono-off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+    </span>
+    <span class="btn-musica-texto">Música</span>
+    <span class="ecualizador" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
 
   <!-- VISOR MODAL DE IMÁGENES -->
   <div id="visor-modal"
-       class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4"
+       class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-6"
        role="dialog"
        aria-modal="true"
        aria-labelledby="visor-titulo">
-    <div class="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#fffdf9] text-[#2c1e16] border border-[#e6cfb3] shadow-2xl">
-      <button type="button"
-              id="visor-cerrar"
-              aria-label="Cerrar visor"
-              class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-[#3a2419] text-[#f7ebd9] text-xl font-bold leading-none flex items-center justify-center hover:bg-[#b5442c] transition cursor-pointer">
-        &times;
+    <div class="visor-caja relative w-full max-w-3xl rounded-2xl bg-[#faf5ee] text-[#231712] border-2 border-[#e09f3e] shadow-2xl">
+      <button type="button" id="visor-cerrar" aria-label="Cerrar visor" class="visor-cerrar">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
 
-      <img id="visor-img"
-           src=""
-           alt=""
-           class="w-full max-h-[55vh] object-cover bg-stone-900">
+      <div class="visor-media">
+        <img id="visor-fondo" src="" alt="" aria-hidden="true" class="visor-fondo">
+        <img id="visor-img" src="" alt="" class="visor-img">
+      </div>
 
       <div class="p-5 sm:p-6 space-y-2">
-        <p id="visor-titulo" class="text-xl sm:text-2xl font-extrabold text-[#8d2f1b]"></p>
-        <p id="visor-descripcion" class="text-sm sm:text-base leading-relaxed text-stone-700"></p>
+        <p id="visor-titulo" class="text-2xl sm:text-3xl font-bold text-[#7c1d28]"></p>
+        <p id="visor-descripcion" class="text-base sm:text-lg leading-relaxed text-[#59463e]"></p>
       </div>
     </div>
   </div>
