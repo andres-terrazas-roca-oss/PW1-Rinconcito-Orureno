@@ -14,6 +14,55 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log(`Total de tarjetas de platos cargadas: ${tarjetasPlatos.length}`);
 
   // ==========================================
+  // ENCABEZADO: alto real, modo compacto y sección activa
+  // ==========================================
+  const cabecera = document.getElementById("cabecera");
+
+  function medirCabecera() {
+    if (!cabecera) return;
+    const estabaCompacta = cabecera.classList.contains("compacto");
+    cabecera.classList.remove("compacto");
+    document.documentElement.style.setProperty("--alto-cabecera", `${cabecera.offsetHeight}px`);
+    if (estabaCompacta) cabecera.classList.add("compacto");
+  }
+
+  function revisarScroll() {
+    if (!cabecera) return;
+    const y = window.scrollY;
+    // Margen entre 20 y 80 px para que no parpadee al cambiar de tamaño
+    if (y > 80) cabecera.classList.add("compacto");
+    else if (y < 20) cabecera.classList.remove("compacto");
+  }
+
+  medirCabecera();
+  revisarScroll();
+  window.addEventListener("scroll", revisarScroll, { passive: true });
+  window.addEventListener("resize", () => { medirCabecera(); revisarScroll(); });
+  const logo = document.querySelector(".logo-cabecera");
+  if (logo && !logo.complete) logo.addEventListener("load", medirCabecera, { once: true });
+
+  if ("IntersectionObserver" in window) {
+    const enlacesSeccion = Array.from(document.querySelectorAll(".enlace-nav[href^='#']"));
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (!entrada.isIntersecting) return;
+        enlacesSeccion.forEach((a) =>
+          a.classList.toggle("activo", a.getAttribute("href") === `#${entrada.target.id}`)
+        );
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ["inicio", "menu", "eventos", "ubicacion"].forEach((id) => {
+      const seccion = document.getElementById(id);
+      if (seccion) observador.observe(seccion);
+    });
+  }
+
+  // Versión grande de una foto de Cloudinary (sin recorte) para el visor
+  function urlGrande(src) {
+    return src.replace(/\/image\/upload\/(?:[^/]*_[^/]*\/)?(v\d+\/)/, "/image/upload/f_auto,q_auto,w_1400/$1");
+  }
+
+  // ==========================================
   // T05: SELECTOR DE DÍAS / EVENTOS Y VALIDACIÓN
   // ==========================================
   const EVENTOS = [
@@ -34,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
       horario: "Desde las 10:00 AM",
       titulo: "Conejo Lambreado, Pato, Charque y Clásicos",
       descripcion:
-        "Disfruta en familia de nuestras especialidades tradicionales y platos a la carta como pique, planchita, brazuelo, costillar y lomito, acompañados de cerveza bien fría y refrescos.",
+        "Disfruta en familia de nuestras especialidades tradicionales y platos a la carta como pique, planchita, brazuelo y costillar, acompañados de cerveza bien fría y refrescos.",
       extra: "Ideal para compartir en nuestras mesas al aire libre y áreas verdes."
     },
     {
@@ -120,11 +169,89 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
+  // MÚSICA DE FONDO (activar / desactivar)
+  // ==========================================
+  const musica = document.getElementById("musica-fondo");
+  const btnMusica = document.getElementById("btn-musica");
+  const VOLUMEN_MAX = 0.35;
+  let fundido = null;
+
+  function fundirVolumen(destino, alTerminar) {
+    clearInterval(fundido);
+    fundido = setInterval(() => {
+      const paso = destino > musica.volume ? 0.03 : -0.04;
+      const siguiente = musica.volume + paso;
+      if ((paso > 0 && siguiente >= destino) || (paso < 0 && siguiente <= destino)) {
+        musica.volume = destino;
+        clearInterval(fundido);
+        if (alTerminar) alTerminar();
+      } else {
+        musica.volume = Math.min(1, Math.max(0, siguiente));
+      }
+    }, 60);
+  }
+
+  function actualizarBoton(sonando) {
+    btnMusica.classList.toggle("sonando", sonando);
+    btnMusica.setAttribute("aria-pressed", String(sonando));
+    const texto = sonando ? "Desactivar música" : "Activar música";
+    btnMusica.setAttribute("aria-label", texto + " de fondo");
+    btnMusica.title = texto;
+  }
+
+  function guardarPreferencia(valor) {
+    try { localStorage.setItem("rinconcito-musica", valor); } catch (e) { /* sin almacenamiento */ }
+  }
+
+  async function activarMusica() {
+    try {
+      musica.volume = 0;
+      await musica.play();
+      actualizarBoton(true);
+      fundirVolumen(VOLUMEN_MAX);
+      guardarPreferencia("on");
+    } catch (error) {
+      console.warn("No se pudo reproducir la música:", error);
+      actualizarBoton(false);
+    }
+  }
+
+  function desactivarMusica() {
+    actualizarBoton(false);
+    guardarPreferencia("off");
+    fundirVolumen(0, () => musica.pause());
+  }
+
+  if (musica && btnMusica) {
+    btnMusica.addEventListener("click", () => {
+      if (btnMusica.classList.contains("sonando")) {
+        desactivarMusica();
+      } else {
+        activarMusica();
+      }
+    });
+
+    // Los navegadores no permiten iniciar audio sin interacción.
+    // Si el visitante la tenía activada antes, se reanuda en su primer clic en la página.
+    let preferencia = null;
+    try { preferencia = localStorage.getItem("rinconcito-musica"); } catch (e) { /* sin almacenamiento */ }
+    if (preferencia === "on") {
+      const reanudar = (e) => {
+        if (!btnMusica.contains(e.target) && !btnMusica.classList.contains("sonando")) activarMusica();
+      };
+      document.addEventListener("pointerdown", reanudar, { once: true });
+    }
+
+    musica.addEventListener("error", () => actualizarBoton(false), true);
+  }
+
+  // ==========================================
   // VISOR MODAL DE IMÁGENES
   // ==========================================
   const modal = document.getElementById("visor-modal");
   const btnCerrar = document.getElementById("visor-cerrar");
   const visorImg = document.getElementById("visor-img");
+  const visorFondo = document.getElementById("visor-fondo");
   const visorTitulo = document.getElementById("visor-titulo");
   const visorDescripcion = document.getElementById("visor-descripcion");
 
@@ -147,7 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const titulo = elemento.querySelector("h4")?.textContent.trim() || img.alt || "Plato";
       const descripcion = elemento.querySelector("p")?.textContent.trim() || img.alt || "";
       return {
-        src: img.currentSrc || img.src,
+        src: urlGrande(img.currentSrc || img.src),
         alt: img.alt || titulo,
         titulo,
         descripcion,
@@ -160,7 +287,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const descripcion = textoCaption && textoCaption !== titulo ? textoCaption : (img.alt?.trim() || "");
 
     return {
-      src: img.currentSrc || img.src,
+      src: urlGrande(img.currentSrc || img.src),
       alt: img.alt || titulo,
       titulo,
       descripcion,
@@ -171,6 +298,7 @@ document.addEventListener("DOMContentLoaded", () => {
     elementoAnterior = document.activeElement;
 
     visorImg.src = datos.src;
+    if (visorFondo) visorFondo.src = datos.src;
     visorImg.alt = datos.alt;
     visorTitulo.textContent = datos.titulo;
     visorDescripcion.textContent = datos.descripcion;
@@ -188,6 +316,7 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.classList.remove("flex");
     document.body.style.overflow = "";
     visorImg.src = "";
+    if (visorFondo) visorFondo.src = "";
 
     if (elementoAnterior instanceof HTMLElement) {
       elementoAnterior.focus();
