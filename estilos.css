@@ -45,11 +45,51 @@ body {
   background-attachment: fixed;
   color: var(--texto-principal);
   margin: 0;
+  text-align: center;
 }
 
 h1, h2, h3, h4 {
   font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   letter-spacing: -0.005em;
+  text-align: center;
+}
+
+p, figcaption, span, label, li, dd, dt {
+  text-align: center;
+}
+
+/* Centrar bloques de texto que en Tailwind tenían max-w-2xl sin mx-auto */
+#menu .max-w-2xl,
+.card-panel p.max-w-2xl {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Centrar los elementos de la columna izquierda del banner y sus botones/cajas */
+#inicio .lg\:col-span-6 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+#inicio .lg\:col-span-6 > .flex {
+  justify-content: center;
+}
+
+#inicio .grid-cols-3 > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#inicio figcaption {
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
 }
 
 /* =========================================================
@@ -168,7 +208,6 @@ figure:hover .img-cubrir {
 /* =========================================================
    ENCABEZADO Y FRANJA DE AGUAYO
    ========================================================= */
-/* Encabezado granate con el logo en versión clara */
 :root {
   --alto-cabecera: 112px;        /* main.js lo ajusta al alto real */
 }
