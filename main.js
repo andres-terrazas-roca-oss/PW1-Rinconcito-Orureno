@@ -169,12 +169,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // MÚSICA DE FONDO (activar / desactivar)
+  // MÚSICA DE FONDO (arranque al abrir / primer gesto)
   // ==========================================
   const musica = document.getElementById("musica-fondo");
   const btnMusica = document.getElementById("btn-musica");
   const VOLUMEN_MAX = 0.35;
   let fundido = null;
+  let silenciadaPorUsuario = false;
 
   function fundirVolumen(destino, alTerminar) {
     clearInterval(fundido);
@@ -203,43 +204,82 @@ document.addEventListener("DOMContentLoaded", () => {
     try { localStorage.setItem("rinconcito-musica", valor); } catch (e) { /* sin almacenamiento */ }
   }
 
-  async function activarMusica() {
+  // Intenta reproducir CON sonido (fundido suave)
+  async function activarMusica(esAutomatico = false) {
+    if (silenciadaPorUsuario && esAutomatico) return false;
     try {
+      musica.muted = false;
       musica.volume = 0;
       await musica.play();
       actualizarBoton(true);
       fundirVolumen(VOLUMEN_MAX);
-      guardarPreferencia("on");
+      if (!esAutomatico) guardarPreferencia("on");
+      return true;
     } catch (error) {
-      console.warn("No se pudo reproducir la música:", error);
       actualizarBoton(false);
+      return false;
+    }
+  }
+
+  // Plan B: el navegador permite arrancar si está en silencio
+  async function arrancarSilenciada() {
+    try {
+      musica.muted = true;
+      musica.volume = VOLUMEN_MAX;
+      await musica.play();
+      return true;
+    } catch (e) {
+      return false;
     }
   }
 
   function desactivarMusica() {
+    silenciadaPorUsuario = true;
     actualizarBoton(false);
     guardarPreferencia("off");
     fundirVolumen(0, () => musica.pause());
   }
 
   if (musica && btnMusica) {
+    musica.loop = true;
+
     btnMusica.addEventListener("click", () => {
       if (btnMusica.classList.contains("sonando")) {
         desactivarMusica();
       } else {
-        activarMusica();
+        silenciadaPorUsuario = false;
+        activarMusica(false);
       }
     });
 
-    // Los navegadores no permiten iniciar audio sin interacción.
-    // Si el visitante la tenía activada antes, se reanuda en su primer clic en la página.
     let preferencia = null;
     try { preferencia = localStorage.getItem("rinconcito-musica"); } catch (e) { /* sin almacenamiento */ }
-    if (preferencia === "on") {
-      const reanudar = (e) => {
-        if (!btnMusica.contains(e.target) && !btnMusica.classList.contains("sonando")) activarMusica();
-      };
-      document.addEventListener("pointerdown", reanudar, { once: true });
+
+    if (preferencia !== "off") {
+      activarMusica(true).then(async (inicioDirecto) => {
+        if (inicioDirecto) return;
+
+        // No dejó sonar: arrancar en silencio y dar sonido al primer gesto real
+        await arrancarSilenciada();
+
+        // Solo eventos que el navegador considera "gesto del usuario" (scroll/wheel NO sirven)
+        const eventosActivacion = ["pointerdown", "click", "keydown", "touchend"];
+
+        const quitarEscuchas = () =>
+          eventosActivacion.forEach((ev) => window.removeEventListener(ev, iniciarAlInteractuar, true));
+
+        const iniciarAlInteractuar = async (e) => {
+          if (silenciadaPorUsuario) { quitarEscuchas(); return; }
+          if (btnMusica.classList.contains("sonando")) { quitarEscuchas(); return; }
+          if (e && e.target && btnMusica.contains(e.target)) return;
+          const ok = await activarMusica(true);
+          if (ok) quitarEscuchas();   // si falla, reintenta en el próximo gesto
+        };
+
+        eventosActivacion.forEach((ev) =>
+          window.addEventListener(ev, iniciarAlInteractuar, true)
+        );
+      });
     }
 
     musica.addEventListener("error", () => actualizarBoton(false), true);
